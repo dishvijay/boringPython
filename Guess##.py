@@ -1,29 +1,25 @@
-"""Bagels, by Al Sweigart al@inventwithpython.com
-A deductive logic game where you must guess a number based on clues.
-This code is available at https://nostarch.com/big-book-small-python-programming
-A version of this game is featured in the book, "Invent Your Own
-Computer Games with Python" https://nostarch.com/inventwithpython
+"""Based on the Python Script Created by Al Sweigart al@inventwithpython.com
+A game to guess a number we have in mind based on clues.
+A version of this game is featured in the book, "Invent Your Own Computer Games with Python" 
+https://nostarch.com/inventwithpython
 Tags: short, game, puzzle"""
 
 import random
 
-NUM_DIGITS = 3  # (!) Try setting this to 1 or 10.
-MAX_GUESSES = 10  # (!) Try setting this to 1 or 100.
+NUM_DIGITS = 3                                                                  # (!) Try setting this to 1 or 10.
+MAX_GUESSES = 15                                                                # (!) Try setting this to 1 or 100.
 
 
 def main():
-    print('''Bagels, a deductive logic game.
-By Al Sweigart al@inventwithpython.com
-
-I am thinking of a {}-digit number with no repeated digits.
+    print('''I am thinking of a {}-digit number with no repeated digits.
 Try to guess what it is. Here are some clues:
 When I say:    That means:
-  Pico         One digit is correct but in the wrong position.
-  Fermi        One digit is correct and in the right position.
-  Bagels       No digit is correct.
+  #1X         One digit is correct but in the wrong position.
+  #1/         One digit is correct and in the right position.
+  Null        No digit is correct.
 
 For example, if the secret number was 248 and your guess was 843, the
-clues would be Fermi Pico.'''.format(NUM_DIGITS))
+clues would be #1/ #1X.'''.format(NUM_DIGITS))
 
     while True:  # Main game loop.
         # This stores the secret number the player needs to guess:
@@ -79,12 +75,12 @@ def getClues(guess, secretNum):
     for i in range(len(guess)):
         if guess[i] == secretNum[i]:
             # A correct digit is in the correct place.
-            clues.append('Fermi')
+            clues.append('#1/')
         elif guess[i] in secretNum:
             # A correct digit is in the incorrect place.
-            clues.append('Pico')
+            clues.append('#1X')
     if len(clues) == 0:
-        return 'Bagels'  # There are no correct digits at all.
+        return 'Null'  # There are no correct digits at all.
     else:
         # Sort the clues into alphabetical order so their original order
         # doesn't give information away.
@@ -95,4 +91,5 @@ def getClues(guess, secretNum):
 
 # If the program is run (instead of imported), run the game:
 if __name__ == '__main__':
+
     main()
